@@ -37,6 +37,23 @@ xcodebuild test \
 
 Build the watch app from Xcode with an Apple Watch simulator or paired device.
 
+## Validate Shared Logic On Windows
+
+Swift for Windows can compile and test the shared coaching and zone logic, but it cannot build iOS, watchOS, SwiftUI, HealthKit, or WatchKit app targets.
+
+Install the Windows-side toolchain:
+
+```powershell
+winget install --id Swift.Toolchain --source winget --accept-package-agreements --accept-source-agreements
+winget install --id Microsoft.VisualStudio.2022.BuildTools --source winget --accept-package-agreements --accept-source-agreements --override "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+Run the shared tests:
+
+```powershell
+.\scripts\test-windows-shared.ps1
+```
+
 ## HealthKit Notes
 
 HealthKit authorization and live workout collection require iOS/watchOS runtime validation. The shared manager currently returns sample dashboard data after authorization so the UI can be developed quickly. The next production step is replacing `HealthKitManager.loadTrainingSnapshot()` with real queries for weekly workouts, heart-rate samples, resting heart rate, HRV, and VO2 max.
