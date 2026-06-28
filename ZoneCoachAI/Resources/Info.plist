@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>ZoneCoachAI</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>ZoneCoachAI reads heart rate, workouts, recovery metrics, and fitness estimates to coach your Zone 2 training.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>ZoneCoachAI writes completed workouts to Health so your training history stays complete.</string>
+</dict>
+</plist>
