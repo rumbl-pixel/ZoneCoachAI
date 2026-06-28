@@ -7,6 +7,7 @@ ZoneCoachAI is an original iPhone and Apple Watch Zone 2 coaching app. It uses H
 - iPhone SwiftUI dashboard, coach, history, and settings tabs.
 - Apple Watch SwiftUI workout screen with heart-rate zone status and haptic coaching hooks.
 - Shared Zone 2 calculator, workout models, HealthKit manager, coaching service protocol, and mock coach.
+- Secure backend scaffold in `backend/` so OpenAI calls happen server-side.
 - XCTest coverage for the core Zone 2 calculator.
 - XcodeGen project configuration for generating a native Xcode project on macOS.
 
@@ -52,6 +53,12 @@ Run the shared tests:
 
 ```powershell
 .\scripts\test-windows-shared.ps1
+```
+
+Run every Windows-safe check:
+
+```powershell
+.\scripts\test-windows-all.ps1
 ```
 
 ## HealthKit Notes
