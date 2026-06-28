@@ -3,6 +3,25 @@ import Foundation
 public struct CoachingPromptBuilder: Sendable {
     public init() {}
 
+    public func contextSummary(for snapshot: TrainingSnapshot) -> String {
+        let remaining = max(0, snapshot.weeklyTargetMinutes - snapshot.weeklyZone2Minutes)
+        let compliance = Int((snapshot.averageCompliance * 100).rounded())
+
+        if snapshot.recentWorkouts.isEmpty {
+            return "No recent workouts are available. Start with a short Zone 2 baseline session and avoid over-prescribing intensity."
+        }
+
+        if remaining == 0 {
+            return "Weekly Zone 2 target is complete with \(compliance)% average control. Prioritize recovery or a short maintenance session."
+        }
+
+        if snapshot.averageCompliance < 0.65 {
+            return "\(remaining) Zone 2 minutes remain this week, but average control is only \(compliance)%. Recommend easier pacing before increasing volume."
+        }
+
+        return "\(remaining) Zone 2 minutes remain this week with \(compliance)% average control. Recommend a steady aerobic session inside the target range."
+    }
+
     public func prompt(for snapshot: TrainingSnapshot, userGoal: String) -> String {
         let workouts = snapshot.recentWorkouts.map { workout in
             "- duration_minutes=\(Int(workout.duration / 60)), zone2_minutes=\(workout.zone2Minutes), compliance=\(String(format: "%.2f", workout.compliance)), average_hr=\(workout.averageHeartRate), note=\(workout.note ?? "none")"
@@ -13,6 +32,9 @@ public struct CoachingPromptBuilder: Sendable {
 
         User goal:
         \(userGoal)
+
+        Coach context:
+        \(contextSummary(for: snapshot))
 
         Current training snapshot:
         - target_zone_bpm=\(snapshot.zone.lowerBound)-\(snapshot.zone.upperBound)
