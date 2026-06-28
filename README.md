@@ -22,7 +22,7 @@ Generate and open:
 
 ```bash
 cd /path/to/ZoneCoachAI
-xcodegen generate
+./scripts/bootstrap-macos.sh
 open ZoneCoachAI.xcodeproj
 ```
 
